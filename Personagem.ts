@@ -1,4 +1,4 @@
-class Personagem{
+export class Personagem{
     nome: string = "";
     classe: string = "";
     raca: string = "";
