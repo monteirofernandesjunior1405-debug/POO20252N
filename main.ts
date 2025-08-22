@@ -1,6 +1,11 @@
 import { Personagem } from "./Personagem";
 
-const p: Personagem = new Personagem();
+import Prompt from "prompt-sync";
+
+const teclado = Prompt();
+
+const p: Personagem = new Personagem("Edécio");
+
 p.nome = "Edécio";
 p.classe = "Monge";
 p.raca = "Morto-vivo";
@@ -12,4 +17,38 @@ p.vidaMaxima = 100;
 p.vidaAtual = p.manaMaxima;
 p.poderAtaque = 1;
 
-console.table(p);
+
+while(true){
+
+console.log("+-----------MENU-----------+")
+console.log("|1. Treinar Poder de Ataque|")
+console.log("|2. Ver status             |")
+console.log("|9. Sair                   |")
+console.log("+--------------------------+")
+
+const escolha: number = +teclado("Escolha uma opção do menu:")
+
+if(escolha ===9){
+    break;
+}
+
+switch (escolha) {
+    case 1:
+        treinarPoderAtaque(p);
+        break;
+
+    case 2:
+        console.table(p);
+        break    
+
+    default:
+        console.log("Opção Inválida")
+        break;
+}
+}
+
+function treinarPoderAtaque(person: Personagem): void {
+    person.treinarPoderAtaque();
+
+}
+
